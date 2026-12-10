@@ -1,0 +1,178 @@
+* {
+    box-sizing: border-box;}
+
+    html, body {
+      min-height: 100vh;
+      margin: 0;
+      font-family: 'SolaimanLipi';
+      color: #fff;
+      background: #101820;
+    }
+
+    /* পুরো স্ক্রিনজুড়ে ব্যাকগ্রাউন্ড ভিডিও */
+    .background-video {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: -2;
+    }
+
+    /* ভিডিওর ওপর হালকা কালো আবরণ, যাতে লেখা স্পষ্ট থাকে */
+    .video-overlay {
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(
+        135deg,
+        rgba(0, 0, 0, .62),
+        rgba(0, 0, 0, .28)
+      );
+      z-index: -1;
+    }
+
+    .page-content {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 28px 18px 60px;
+      text-align: center;
+    }
+
+    .top-content {
+      width: min(900px, 100%);
+      margin-top: 0;
+      padding: 34px 28px;
+      border-radius: 20px;
+      background: rgba(12, 20, 28, .42);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid yellow;
+      box-shadow: 0 12px 40px rgba(0,0,0,.22);
+    }
+
+    .top-content h1 {
+      color: green;
+      margin: 0 0 14px;
+      font-family: 'SolaimanLipi';
+      font-size: clamp(30px, 5vw, 54px);
+      line-height: 1.25;
+    }
+
+    .top-content p {
+      color: yellow;
+      font-family: 'SolaimanLipi';
+      margin: 0 auto;
+      max-width: 680px;
+      font-size: clamp(16px, 2.2vw, 20px);
+      line-height: 1.8;
+    }
+
+    /* শুধু দুটি প্যানেল বাটনের ডিজাইন */
+    .top-content .btn {
+      position: relative;
+      isolation: isolate;
+      display: block;
+      width: 100%;
+      min-height: 50px;
+      margin-top: 12px;
+      padding: 4px;
+      border: 0;
+      border-radius: 25px;
+      font-family: 'SolaimanLipi';
+      font-size: 18px;
+      font-weight: bold;
+      cursor: pointer;
+      overflow: visible;
+      transition: transform .3s ease, filter .3s ease;
+      animation: adminHue 1.5s linear infinite;
+    }
+
+    .top-content .btn .display {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      min-height: 42px;
+      padding: 7px 14px;
+      border-radius: 22px;
+      background: #1b1b1b;
+      text-align: center;
+    }
+
+    .top-content .btn .button-text {
+      line-height: 1.5;
+      letter-spacing: .5px;
+      background-clip: text;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .top-content .btn::before,
+    .top-content .btn::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      border-radius: 25px;
+      background: inherit;
+      pointer-events: none;
+    }
+
+    .top-content .btn::before {
+      filter: blur(12px);
+      opacity: .85;
+    }
+
+    .top-content .btn::after {
+      filter: blur(20px);
+      opacity: .55;
+    }
+
+    .top-content .btn:hover {
+      transform: translateY(-8px) scale(1.04);
+      animation-duration: .7s;
+    }
+
+    .top-content .btn:active {
+      transform: translateY(-2px) scale(.99);
+    }
+
+    /* এডমিন বাটন: সায়ান, হলুদ ও বেগুনি */
+    .top-content .admin {
+      background: linear-gradient(135deg, #14ffe9, #ffeb3b, #ff00e0);
+      animation-name: adminHue;
+    }
+
+    .top-content .admin .button-text {
+      background-image: linear-gradient(135deg, #14ffe9, #ffeb3b, #ff00e0);
+    }
+
+    /* ইউজার বাটন: নীল, কমলা ও গোলাপি */
+    .top-content .user {
+      background: linear-gradient(135deg, #00c6ff, #ff8a00, #ff2d75);
+      animation-name: userHue;
+    }
+
+    .top-content .user .button-text {
+      background-image: linear-gradient(135deg, #00c6ff, #ff8a00, #ff2d75);
+    }
+
+    @keyframes adminHue {
+      100% { filter: hue-rotate(360deg); }
+    }
+
+    @keyframes userHue {
+      100% { filter: hue-rotate(-360deg); }
+    }
+
+    @media (max-width: 600px) {
+      .page-content { padding: 18px 14px 40px; }
+      .top-content { margin-top: 0; padding: 26px 18px; }
+    }
+
+    /* ভিডিও লোড না হলেও ব্যাকগ্রাউন্ডের রং দেখা যাবে */
